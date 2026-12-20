@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yawmi — мой день</title>
+<meta name="claude:search" content="Yawmi — личный планер учёбы на день: расписание занятий по времени, отметки «сделано», ссылки на уроки YouTube и фото конспектов к каждому занятию. Есть курсы с прогрессом по урокам, журнал и статистика по арабскому, программированию и школе, поиск по материалам. Ежедневные задачи с сериями, аят или хадис дня, напоминания. Шапка-пейзаж с горами, солнцем и луной, плитки с цветной подсветкой, светлая и тёмная тема, устанавливается на телефон и ПК как приложение (PWA).">
+<meta name="description" content="Расписание дня, учёт занятий, ссылки и фото к каждому уроку.">
+<meta name="theme-color" content="#f3f5fa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-dark-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yawmi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<script>
+try{var m=localStorage.getItem('yawmi-theme')||'system';var d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.ui=d?'dark':'light'}catch(e){}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-prefs" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side" aria-label="Меню">
+    <a class="logo" href="#day">
+      <img class="ic-light" src="icons/icon-light.svg" alt="" width="44" height="44"><img class="ic-dark" src="icons/icon-dark.svg" alt="" width="44" height="44">
+      <span><b>Yawmi</b><small lang="ar" dir="rtl">يومي</small></span>
+    </a>
+    <button class="btn new" type="button" data-act="new"><svg class="i"><use href="#i-plus"/></svg>Новое занятие</button>
+    <nav class="snav">
+      <a href="#day" data-view="day"><svg class="i"><use href="#i-day"/></svg>День</a>
+      <a href="#courses" data-view="courses"><svg class="i"><use href="#i-book"/></svg>Курсы</a>
+      <a href="#journal" data-view="journal"><svg class="i"><use href="#i-chart"/></svg>Журнал</a>
+      <a href="#find" data-view="find"><svg class="i"><use href="#i-search"/></svg>Материалы и поиск</a>
+      <a href="#prefs" data-view="prefs"><svg class="i"><use href="#i-prefs"/></svg>Настройки</a>
+    </nav>
+    <div class="sfoot">
+      <button class="ib" type="button" data-act="theme-cycle" aria-label="Сменить тему"><svg class="i"><use href="#i-moon"/></svg></button>
+      <small id="storeNote">Данные хранятся на этом устройстве</small>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1"><p class="boot">Загрузка…</p></main>
+
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#day" data-view="day"><svg class="i"><use href="#i-day"/></svg>День</a>
+    <a href="#courses" data-view="courses"><svg class="i"><use href="#i-book"/></svg>Курсы</a>
+    <button class="fab" type="button" data-act="new" aria-label="Новое занятие"><svg class="i"><use href="#i-plus"/></svg></button>
+    <a href="#journal" data-view="journal"><svg class="i"><use href="#i-chart"/></svg>Журнал</a>
+    <a href="#find" data-view="find"><svg class="i"><use href="#i-search"/></svg>Поиск</a>
+    <a href="#prefs" data-view="prefs"><svg class="i"><use href="#i-prefs"/></svg>Ещё</a>
+  </nav>
+</div>
+
+<dialog id="dlg" class="sheet" aria-labelledby="dlgTitle"></dialog>
+<dialog id="ask" class="ask"></dialog>
+<dialog id="lb" class="lb" aria-label="Просмотр фото"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="remind" role="alert" aria-live="assertive"></div>
+<input type="date" id="jump" class="vh" tabindex="-1" aria-hidden="true">
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

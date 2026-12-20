@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Yawmi — мой день",
+  "short_name": "Yawmi",
+  "description": "Расписание дня, ежедневные задачи, ссылки на уроки, фото конспектов и цитата дня.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1d6a4b",
+  "theme_color": "#2b8c64",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Новое занятие", "url": "./#new", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Журнал", "url": "./#journal", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Курсы", "url": "./#courses", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
