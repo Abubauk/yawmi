@@ -1,6 +1,6 @@
 // Service worker Yawmi: приложение открывается без интернета.
 // При изменении файлов увеличь VERSION — пользователю предложат обновиться.
-const VERSION = 'yawmi-v1.3.1';
+const VERSION = 'yawmi-v1.3.2';
 const RUNTIME = 'yawmi-runtime';
 const SHELL = [
   './', 'index.html', 'styles.css', 'js/app.js', 'js/store.js', 'js/quotes.js', 'manifest.webmanifest',

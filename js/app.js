@@ -526,7 +526,7 @@ function viewPrefs() {
   return `<section class="phead"><div class="wrap"><div class="hero"><div><h1>Настройки</h1><p>Тема, категории, установка и резервная копия.</p></div></div></div></section>
   <div class="wrap prefs">
     <section class="sec"><h2>Тема</h2><div class="seg">${th}</div></section>
-    <section class="sec"><h2>Цитата дня</h2><label class="switch"><input type="checkbox" id="q-show"${st.settings.showQuote ? ' checked' : ''}>Показывать аят или хадис дня на главном экране</label><label class="switch"><input type="checkbox" id="q-ilm"${st.settings.onlyIlm ? ' checked' : ''}>Только о знании и учёбе</label><p class="hint" style="margin:6px 0 12px">В подборке ${QUOTES.length} цитат: ${QUOTES.filter(q => q.t === 'a').length} аятов, ${QUOTES.filter(q => q.t === 'h').length} хадисов и изречения; о знании — ${QUOTES.filter(q => q.k).length}.</p><button type="button" class="btn sm" data-act="q-all">${icon('book')}Открыть все цитаты</button></section>
+    <section class="sec"><h2>Цитата дня</h2><label class="switch"><input type="checkbox" id="q-show"${st.settings.showQuote ? ' checked' : ''}>Показывать аят или хадис дня на главном экране</label><label class="switch"><input type="checkbox" id="q-ilm"${st.settings.onlyIlm ? ' checked' : ''}>Только о знании и учёбе</label><p class="hint" style="margin:6px 0 12px">${(() => { const na = QUOTES.filter(q => q.t === 'a').length, nh = QUOTES.filter(q => q.t === 'h').length; return `В подборке ${QUOTES.length} цитат: ${na} ${plural(na, 'аят', 'аята', 'аятов')}, ${nh} ${plural(nh, 'хадис', 'хадиса', 'хадисов')} и изречения; о знании — ${QUOTES.filter(q => q.k).length}.`; })()}</p><button type="button" class="btn sm" data-act="q-all">${icon('book')}Открыть все цитаты</button></section>
     <section class="sec"><h2>Ежедневные задачи</h2><p class="hint" style="margin-bottom:12px">${st.routines.size ? `Задач: ${st.routines.size}.` : 'Пока нет задач.'} Это дела без точного времени: каждый день или по выбранным дням недели.</p><div class="acts"><button type="button" class="btn" data-act="r-manage">${icon('repeat')}Открыть список</button><button type="button" class="btn" data-act="r-new">${icon('plus')}Новая задача</button></div></section>
     <section class="sec"><h2>Уведомления</h2>${notifyPrefs()}</section>
     <section class="sec"><h2>Категории</h2>${cats}<button type="button" class="btn sm" data-act="cat-add">${icon('plus')}Добавить категорию</button></section>
@@ -538,7 +538,7 @@ function viewPrefs() {
       <button type="button" class="btn danger" data-act="wipe">${icon('trash')}Удалить все данные</button></div>
       <p class="hint" style="margin-top:12px">Синхронизация между телефоном и ПК появится на следующем этапе. Пока переносить данные можно резервной копией.</p></section>
     <section class="sec"><h2>Горячие клавиши (ПК)</h2><p class="hint"><span class="kbd">N</span> новое занятие · <span class="kbd">T</span> сегодня · <span class="kbd">←</span> <span class="kbd">→</span> день назад/вперёд · <span class="kbd">/</span> поиск · <span class="kbd">1</span>–<span class="kbd">5</span> разделы · <span class="kbd">Esc</span> закрыть</p></section>
-    <section class="sec"><h2>О приложении</h2><p class="hint">Yawmi 1.0 · <span lang="ar" dir="rtl">يومي</span> — «мой день». Работает без интернета после первой загрузки.</p></section>
+    <section class="sec"><h2>О приложении</h2><p class="hint">Yawmi 1.3 · <span lang="ar" dir="rtl">يومي</span> — «мой день». Работает без интернета после первой загрузки.</p></section>
   </div>`;
 }
 function notifyPrefs() {
@@ -564,7 +564,7 @@ function notifyPrefs() {
         : sys === null ? `<p class="hint">Чтобы напоминания приходили, когда Yawmi свёрнуто, разреши уведомления.</p><button type="button" class="btn pri sm" data-act="n-enable">${icon('clock')}Разрешить уведомления</button>`
         : `<p class="hint">${esc(sys)}</p>`}
       ${where ? `<p class="hint">${esc(where)}</p>` : ''}
-      <p class="hint">Когда приложение открыто, напоминание появляется вверху экрана со звуком и вибрацией. Когда свёрнуто — приходит системное уведомление. Если приложение закрыто полностью, нужен push-сервер: подключим его при публикации.</p>
+      <p class="hint">Когда приложение открыто, напоминание появляется вверху экрана со звуком и вибрацией. Когда свёрнуто — приходит системное уведомление. Если приложение закрыто полностью, нужен push-сервер — его добавим вместе с синхронизацией.</p>
     </div>`;
 }
 async function storageInfo() {
